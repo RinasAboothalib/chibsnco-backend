@@ -1,0 +1,169 @@
+{
+  "creations": [
+    {
+      "name": "Weddings & Cake Topper",
+      "category": "weddings",
+      "description": "Handcrafted bridal gown and groom suit details, lace patterns, floral bouquets, and an engraved wooden base for your wedding day and anniversary.",
+      "image_url": "couples",
+      "badge": "Heirloom Keepsake",
+      "prompt": "Hello Chibs & Co.! I would love to commission a custom Wedding Sweet Chibis cake topper and keepsake set."
+    },
+    {
+      "name": "Graduation Keepsake Chibi",
+      "category": "graduation",
+      "description": "Celebrate academic achievements with hand-painted graduation gowns, university faculty sashes, mortarboard caps, and diploma scrolls on solid hardwood.",
+      "image_url": "workspace",
+      "badge": "Milestone Gift",
+      "prompt": "Hi Chibs & Co.! I want to order a Graduation Sweet Chibi with customized university cap and gown."
+    },
+    {
+      "name": "Custom Couple Chibis",
+      "category": "couples",
+      "description": "Hand-painted characters created from your story. Capturing wedding outfits, anniversaries, or everyday moments.",
+      "image_url": "hero",
+      "badge": "Customizable",
+      "prompt": "Hello Chibs & Co.! I would love to order a Custom Couple Chibi set."
+    },
+    {
+      "name": "Family Portrait Set",
+      "category": "families",
+      "description": "Cherish your whole family in miniature wooden form. Tailored hairstyles, outfits, and height hierarchy.",
+      "image_url": "familyPortrait",
+      "badge": "Customizable",
+      "prompt": "Hi Chibs & Co.! I am interested in a customized Family Chibi set."
+    },
+    {
+      "name": "Pet Companion Chibi",
+      "category": "pets",
+      "description": "A tiny wooden version of your favourite companion. Hand-painted markings, collar colors, and joyful charm.",
+      "image_url": "petCompanion",
+      "badge": "Customizable",
+      "prompt": "Hello! I would love to get a custom painted Pet Chibi of my furry best friend."
+    },
+    {
+      "name": "Premium Gift Sets",
+      "category": "gifts",
+      "description": "Curate the perfect gift box for special occasions, with our premium gift boxes and add-ons",
+      "image_url": "giftBox",
+      "badge": "Gift Ready",
+      "prompt": "Hello Chibs & Co.! I would like to curate a premium gift box with custom Sweet Chibis and add-ons."
+    }
+  ],
+  "gallery": [
+    {
+      "title": "Matching Black & Red Couple",
+      "subtitle": "Hand-painted florals, gold-rimmed glasses",
+      "category": "Couples",
+      "image_url": "blackRedCouple",
+      "fit": "contain"
+    },
+    {
+      "title": "Sacred Heart & Our Lady",
+      "subtitle": "Painted devotional pair with rosary detail",
+      "category": "Devotional",
+      "image_url": "sacredPair",
+      "fit": "contain"
+    },
+    {
+      "title": "Devotional Pair at Home",
+      "subtitle": "Styled on a wooden board for the season",
+      "category": "Devotional",
+      "image_url": "sacredPairHome",
+      "fit": "contain"
+    },
+    {
+      "title": "The Sweet Chibi Collection",
+      "subtitle": "Hand-painted wooden characters on solid oak",
+      "category": "Studio Feature",
+      "image_url": "hero",
+      "fit": null
+    },
+    {
+      "title": "Custom Couple Keepsake",
+      "subtitle": "Bespoke wedding attire with floral embroidery patterns",
+      "category": "Couples",
+      "image_url": "couples",
+      "fit": null
+    },
+    {
+      "title": "Hand-Lettered & Painted Details",
+      "subtitle": "Delicate fine brush strokes in the artisan studio",
+      "category": "Behind The Scenes",
+      "image_url": "artistStudio",
+      "fit": null
+    },
+    {
+      "title": "Four-Piece Family Set",
+      "subtitle": "Crafted for a milestone anniversary celebration",
+      "category": "Families",
+      "image_url": "familyPortrait",
+      "fit": null
+    },
+    {
+      "title": "Desk Companion Chibis",
+      "subtitle": "Adding organic warmth and smiles to creative workspaces",
+      "category": "Workspace",
+      "image_url": "workspace",
+      "fit": null
+    },
+    {
+      "title": "Furry Companions in Miniature",
+      "subtitle": "Hand-painted dog and cat peg dolls with real fur markings",
+      "category": "Pets",
+      "image_url": "petCompanion",
+      "fit": null
+    },
+    {
+      "title": "Artisan Gift Presentation",
+      "subtitle": "Eco-conscious packaging with botanical accents",
+      "category": "Gift Packaging",
+      "image_url": "giftBox",
+      "fit": null
+    },
+    {
+      "title": "Summer Creative Workshop",
+      "subtitle": "Hands-on wooden doll painting sessions with joyful makers",
+      "category": "Events & Workshops",
+      "image_url": "workshop",
+      "fit": null
+    },
+    {
+      "title": "Handcrafted Artisan Seal",
+      "subtitle": "The authentic maker mark pressed onto every keepsake creation",
+      "category": "Authenticity",
+      "image_url": "logo",
+      "fit": null
+    }
+  ],
+  "settings": {
+    "whatsapp": "+94 76 770 3581",
+    "email": "chibicuegallery@gmail.com",
+    "instagram": "chibs_n.co"
+  },
+  "reviews": [
+    {
+      "quote": "Our Sweet Chibi wedding cake toppers were the highlight of our reception! The artist captured the lace pattern on my gown and Dinuka’s navy linen suit so accurately. They now sit on our bedroom dresser as our favorite keepsake.",
+      "author": "Tharushi & Dinuka",
+      "occasion": "Weddings & Cake Topper",
+      "location": "Colombo, Sri Lanka"
+    },
+    {
+      "quote": "I commissioned a graduation Sweet Chibi for my daughter’s law degree convocation, complete with her university faculty hood and mortarboard. When she opened the kraft gift box, she literally burst into tears of joy. Outstanding craftsmanship!",
+      "author": "Shenali Mendis",
+      "occasion": "Graduation Keepsake",
+      "location": "Custom Commission"
+    },
+    {
+      "quote": "We curated a premium gift box for our 5th wooden anniversary with couple chibis and our little beagle Milo. The botanical packaging, handwritten calligraphy card, and smooth painted wood felt deeply thoughtful and heirloom-grade.",
+      "author": "Kaveesha & Liam",
+      "occasion": "5th Anniversary Gift Set",
+      "location": "Overseas Delivery"
+    },
+    {
+      "quote": "A customized family set of 4 plus our two cats. The patience and care taken to capture my mom’s glasses and my dad’s favorite checkered shirt was unbelievable. We couldn’t be happier with our Sweet Chibis!",
+      "author": "Ruwani Fernando",
+      "occasion": "Family Portrait Set",
+      "location": "Kandy, Sri Lanka"
+    }
+  ]
+}
