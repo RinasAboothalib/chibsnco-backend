@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MessageCircle } from 'lucide-react';
-import { CREATIONS_DATA, CreationItem, BRAND_CONTACTS } from '../data/chibiData';
+import { CreationItem, BRAND_CONTACTS } from '../data/chibiData';
+import { useCreations } from '../lib/remote';
 
 export const FeaturedCreations: React.FC = () => {
+  const creations = useCreations();
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
 
   const filterTabs = [
@@ -17,8 +19,8 @@ export const FeaturedCreations: React.FC = () => {
   ];
 
   const filteredItems = selectedFilter === 'all'
-    ? CREATIONS_DATA
-    : CREATIONS_DATA.filter((item) => item.category === selectedFilter);
+    ? creations
+    : creations.filter((item) => item.category === selectedFilter);
 
   const handleInquire = (item: CreationItem) => {
     const text = encodeURIComponent(

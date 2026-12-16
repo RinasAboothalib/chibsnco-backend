@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Star, Heart } from 'lucide-react';
-import { TESTIMONIALS_DATA } from '../data/chibiData';
+import { useReviews } from '../lib/remote';
 
 export const TestimonialsSection: React.FC = () => {
+  const TESTIMONIALS_DATA = useReviews();
   return (
     <section id="reviews" className="py-20 sm:py-28 bg-[#FAF7F2] border-b border-[#E8E1D7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { Navbar, NavPageId } from './components/Navbar';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -9,32 +9,34 @@ import { ContactPage } from './pages/ContactPage';
 import Footer16 from './components/ui/footer-16';
 import { StickyMobileBar } from './components/StickyMobileBar';
 import { ScrollProgress } from './components/ScrollProgress';
-import { IMAGES } from './data/chibiData';
+import { IMAGES, ContactSettings, applyContacts } from './data/chibiData';
+import { api, json } from './lib/api';
+
+const AdminPage = lazy(() => import('./pages/AdminPage'));
+
+const VALID_PAGES: NavPageId[] = ['home', 'about', 'customization', 'gallery', 'how-it-works', 'contact', 'admin'];
+const pageFromHash = (): NavPageId => {
+  // old #creations links now live on the gallery
+  const hash = window.location.hash.replace('#', '').split('/')[0].replace('creations', 'gallery') as NavPageId;
+  return VALID_PAGES.includes(hash) ? hash : 'home';
+};
 
 export default function App() {
-  const [activePage, setActivePage] = useState<NavPageId>('home');
+  const [activePage, setActivePage] = useState<NavPageId>(pageFromHash);
+
+  // page-view totals for the dashboard
+  useEffect(() => {
+    if (activePage !== 'admin') api('/api/visits', json('POST', { page: activePage })).catch(() => {});
+  }, [activePage]);
+
+  // Re-render with the contact details saved in the dashboard; the built-in ones show until then.
+  const [, setContacts] = useState<object>();
+  useEffect(() => {
+    api<ContactSettings>('/api/settings').then((s) => setContacts({ ...applyContacts(s) })).catch(() => {});
+  }, []);
 
   useEffect(() => {
-    // Read initial hash from URL if present
-    const parseHash = () => {
-      // old #creations links now live on the gallery
-      const hash = window.location.hash.replace('#', '').replace('creations', 'gallery') as NavPageId;
-      const validPages: NavPageId[] = [
-        'home',
-        'about',
-        'customization',
-        'gallery',
-        'how-it-works',
-        'contact',
-      ];
-      if (validPages.includes(hash)) {
-        setActivePage(hash);
-      } else {
-        setActivePage('home');
-      }
-    };
-
-    parseHash();
+    const parseHash = () => setActivePage(pageFromHash());
     window.addEventListener('hashchange', parseHash);
     return () => window.removeEventListener('hashchange', parseHash);
   }, []);
@@ -45,6 +47,10 @@ export default function App() {
     window.location.hash = `#${pageId}`;
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
+
+  if (activePage === 'admin') {
+    return <Suspense fallback={<p className="p-8">Loading…</p>}><AdminPage /></Suspense>;
+  }
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#1E2530] font-sans flex flex-col selection:bg-[#7D2235] selection:text-[#FAF7F2] relative">

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { CREATIONS_DATA, CreationItem, BRAND_CONTACTS } from '../data/chibiData';
+import { CreationItem, BRAND_CONTACTS } from '../data/chibiData';
+import { useCreations } from '../lib/remote';
 import { motion } from 'motion/react';
 import { Paintbrush, MessageCircle, ArrowRight, ShieldCheck, Heart, Ruler, Box } from 'lucide-react';
 
@@ -8,6 +9,7 @@ interface CreationsCatalogProps {
 }
 
 export const CreationsCatalog: React.FC<CreationsCatalogProps> = ({ onNavigateCustomization }) => {
+  const creations = useCreations();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const categories = [
@@ -22,8 +24,8 @@ export const CreationsCatalog: React.FC<CreationsCatalogProps> = ({ onNavigateCu
 
   const filteredCreations =
     selectedCategory === 'all'
-      ? CREATIONS_DATA
-      : CREATIONS_DATA.filter((item) => item.category === selectedCategory);
+      ? creations
+      : creations.filter((item) => item.category === selectedCategory);
 
   const handleOrderWhatsApp = (item: CreationItem) => {
     const text = encodeURIComponent(

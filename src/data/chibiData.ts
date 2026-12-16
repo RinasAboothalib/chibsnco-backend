@@ -1,6 +1,8 @@
 import blackRedCouple from '../assets/instagram/couple-black-red-florals.jpg';
 import sacredPair from '../assets/instagram/sacred-heart-and-our-lady.jpg';
 import sacredPairHome from '../assets/instagram/sacred-pair-home-display.jpg';
+import seed from './seed.json';
+
 export interface CreationItem {
   id: string;
   name: string;
@@ -18,7 +20,6 @@ export interface GalleryItem {
   subtitle: string;
   category: string;
   image: string;
-  aspect: 'portrait' | 'landscape' | 'square';
   fit?: 'contain'; // show the whole photo instead of cropping to the card
 }
 
@@ -41,19 +42,30 @@ import workshopImg from '../assets/images/chibi_creative_workshop_1790422377531.
 import petCompanionImg from '../assets/images/chibi_pet_companion_1790422390860.jpg';
 import familyPortraitImg from '../assets/images/chibi_family_portrait_1790422402697.jpg';
 
+export type ContactSettings = { whatsapp: string; email: string; instagram: string };
+
+// Everything derived from the three values the dashboard can change.
+const contactFields = ({ whatsapp, email, instagram }: ContactSettings) => {
+  const raw = whatsapp.replace(/\D/g, '');
+  return {
+    instagramHandle: `@${instagram}`,
+    instagramUrl: `https://www.instagram.com/${instagram}/`,
+    whatsappNumber: whatsapp,
+    whatsappRaw: raw,
+    whatsappUrl: `https://wa.me/${raw}`,
+    email,
+    emailUrl: `mailto:${email}`,
+    callUrl: `tel:+${raw}`,
+  };
+};
+
 export const BRAND_CONTACTS = {
   name: 'CHIBS & CO.',
   tagline: 'Hand-painted wooden dolls, made with love.',
-  instagramHandle: '@chibs_n.co',
-  instagramUrl: 'https://www.instagram.com/chibs_n.co/',
-  whatsappNumber: '+94 76 770 3581',
-  whatsappRaw: '94767703581',
-  whatsappUrl: 'https://wa.me/94767703581',
-  email: 'chibicuegallery@gmail.com',
-  emailUrl: 'mailto:chibicuegallery@gmail.com',
-  callUrl: 'tel:+94767703581',
+  ...contactFields(seed.settings),
   logo: logoImg,
 };
+export const applyContacts = (s: ContactSettings) => Object.assign(BRAND_CONTACTS, contactFields(s));
 
 // Image assets generated for the brand
 export const IMAGES = {
@@ -68,170 +80,48 @@ export const IMAGES = {
   familyPortrait: familyPortraitImg,
 };
 
-export const CREATIONS_DATA: CreationItem[] = [
-  {
-    id: 'creation-wedding',
-    name: 'Weddings & Cake Topper',
-    category: 'weddings',
-    categoryLabel: 'Weddings',
-    description: 'Handcrafted bridal gown and groom suit details, lace patterns, floral bouquets, and an engraved wooden base for your wedding day and anniversary.',
-    image: IMAGES.couples,
-    badge: 'Heirloom Keepsake',
-    suggestedPrompt: 'Hello Chibs & Co.! I would love to commission a custom Wedding Sweet Chibis cake topper and keepsake set.',
-  },
-  {
-    id: 'creation-graduation',
-    name: 'Graduation Keepsake Chibi',
-    category: 'graduation',
-    categoryLabel: 'Graduation',
-    description: 'Celebrate academic achievements with hand-painted graduation gowns, university faculty sashes, mortarboard caps, and diploma scrolls on solid hardwood.',
-    image: IMAGES.workspace,
-    badge: 'Milestone Gift',
-    suggestedPrompt: 'Hi Chibs & Co.! I want to order a Graduation Sweet Chibi with customized university cap and gown.',
-  },
-  {
-    id: 'creation-couple',
-    name: 'Custom Couple Chibis',
-    category: 'couples',
-    categoryLabel: 'Couples',
-    description: 'Hand-painted characters created from your story. Capturing wedding outfits, anniversaries, or everyday moments.',
-    image: IMAGES.hero,
-    badge: 'Customizable',
-    suggestedPrompt: 'Hello Chibs & Co.! I would love to order a Custom Couple Chibi set.',
-  },
-  {
-    id: 'creation-family',
-    name: 'Family Portrait Set',
-    category: 'families',
-    categoryLabel: 'Families',
-    description: 'Cherish your whole family in miniature wooden form. Tailored hairstyles, outfits, and height hierarchy.',
-    image: IMAGES.familyPortrait,
-    badge: 'Customizable',
-    suggestedPrompt: 'Hi Chibs & Co.! I am interested in a customized Family Chibi set.',
-  },
-  {
-    id: 'creation-pet',
-    name: 'Pet Companion Chibi',
-    category: 'pets',
-    categoryLabel: 'Pets',
-    description: 'A tiny wooden version of your favourite companion. Hand-painted markings, collar colors, and joyful charm.',
-    image: IMAGES.petCompanion,
-    badge: 'Customizable',
-    suggestedPrompt: 'Hello! I would love to get a custom painted Pet Chibi of my furry best friend.',
-  },
-  {
-    id: 'creation-gift',
-    name: 'Premium Gift Sets',
-    category: 'gifts',
-    categoryLabel: 'Gift Sets',
-    description: 'Curate the perfect gift box for special occasions, with our premium gift boxes and add-ons',
-    image: IMAGES.giftBox,
-    badge: 'Gift Ready',
-    suggestedPrompt: 'Hello Chibs & Co.! I would like to curate a premium gift box with custom Sweet Chibis and add-ons.',
-  },
-];
+// Uploaded photos are URLs; built-in ones are stored by key so the bundler can keep hashing them.
+const BUILTIN_IMAGES: Record<string, string> = { ...IMAGES, blackRedCouple, sacredPair, sacredPairHome };
+export const imageSrc = (image: string) => BUILTIN_IMAGES[image] ?? image;
 
-export const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    id: 'gal-couple-red',
-    title: 'Matching Black & Red Couple',
-    subtitle: 'Hand-painted florals, gold-rimmed glasses',
-    category: 'Couples',
-    image: blackRedCouple,
-    aspect: 'portrait',
-    fit: 'contain',
-  },
-  {
-    id: 'gal-sacred',
-    title: 'Sacred Heart & Our Lady',
-    subtitle: 'Painted devotional pair with rosary detail',
-    category: 'Devotional',
-    image: sacredPair,
-    aspect: 'portrait',
-    fit: 'contain',
-  },
-  {
-    id: 'gal-sacred-home',
-    title: 'Devotional Pair at Home',
-    subtitle: 'Styled on a wooden board for the season',
-    category: 'Devotional',
-    image: sacredPairHome,
-    aspect: 'portrait',
-    fit: 'contain',
-  },
-  {
-    id: 'gal-1',
-    title: 'The Sweet Chibi Collection',
-    subtitle: 'Hand-painted wooden characters on solid oak',
-    category: 'Studio Feature',
-    image: IMAGES.hero,
-    aspect: 'landscape',
-  },
-  {
-    id: 'gal-2',
-    title: 'Custom Couple Keepsake',
-    subtitle: 'Bespoke wedding attire with floral embroidery patterns',
-    category: 'Couples',
-    image: IMAGES.couples,
-    aspect: 'portrait',
-  },
-  {
-    id: 'gal-3',
-    title: 'Hand-Lettered & Painted Details',
-    subtitle: 'Delicate fine brush strokes in the artisan studio',
-    category: 'Behind The Scenes',
-    image: IMAGES.artistStudio,
-    aspect: 'portrait',
-  },
-  {
-    id: 'gal-4',
-    title: 'Four-Piece Family Set',
-    subtitle: 'Crafted for a milestone anniversary celebration',
-    category: 'Families',
-    image: IMAGES.familyPortrait,
-    aspect: 'landscape',
-  },
-  {
-    id: 'gal-5',
-    title: 'Desk Companion Chibis',
-    subtitle: 'Adding organic warmth and smiles to creative workspaces',
-    category: 'Workspace',
-    image: IMAGES.workspace,
-    aspect: 'portrait',
-  },
-  {
-    id: 'gal-6',
-    title: 'Furry Companions in Miniature',
-    subtitle: 'Hand-painted dog and cat peg dolls with real fur markings',
-    category: 'Pets',
-    image: IMAGES.petCompanion,
-    aspect: 'square',
-  },
-  {
-    id: 'gal-7',
-    title: 'Artisan Gift Presentation',
-    subtitle: 'Eco-conscious packaging with botanical accents',
-    category: 'Gift Packaging',
-    image: IMAGES.giftBox,
-    aspect: 'square',
-  },
-  {
-    id: 'gal-8',
-    title: 'Summer Creative Workshop',
-    subtitle: 'Hands-on wooden doll painting sessions with joyful makers',
-    category: 'Events & Workshops',
-    image: IMAGES.workshop,
-    aspect: 'landscape',
-  },
-  {
-    id: 'gal-9',
-    title: 'Handcrafted Artisan Seal',
-    subtitle: 'The authentic maker mark pressed onto every keepsake creation',
-    category: 'Authenticity',
-    image: IMAGES.logo,
-    aspect: 'square',
-  },
-];
+export const CATEGORY_LABELS: Record<CreationItem['category'], string> = {
+  weddings: 'Weddings',
+  graduation: 'Graduation',
+  couples: 'Couples',
+  families: 'Families',
+  pets: 'Pets',
+  gifts: 'Gift Sets',
+};
+
+// Shapes stored by the server. seed.json fills a new database and is the fallback when the server is unreachable.
+export type CreationRow = {
+  id?: number; name: string; category: string; description: string; image_url: string; badge: string; prompt: string;
+};
+export type PhotoRow = {
+  id?: number; title: string; subtitle: string; category: string; image_url: string; fit: string | null;
+};
+
+export const toCreation = (r: CreationRow, i: number): CreationItem => ({
+  id: `creation-${r.id ?? i}`,
+  name: r.name,
+  category: r.category as CreationItem['category'],
+  categoryLabel: CATEGORY_LABELS[r.category as CreationItem['category']] ?? r.category,
+  description: r.description,
+  image: imageSrc(r.image_url),
+  badge: r.badge || undefined,
+  suggestedPrompt: r.prompt,
+});
+export const toGalleryItem = (r: PhotoRow, i: number): GalleryItem => ({
+  id: `gal-${r.id ?? i}`,
+  title: r.title,
+  subtitle: r.subtitle,
+  category: r.category,
+  image: imageSrc(r.image_url),
+  fit: r.fit === 'contain' ? 'contain' : undefined,
+});
+
+export const CREATIONS_DATA = seed.creations.map(toCreation);
+export const GALLERY_ITEMS = seed.gallery.map(toGalleryItem);
 
 export const GIFT_MOMENTS: GiftMoment[] = [
   {
@@ -285,33 +175,24 @@ export const GIFT_MOMENTS: GiftMoment[] = [
   },
 ];
 
-export const TESTIMONIALS_DATA = [
-  {
-    id: 't-1',
-    quote: 'Our Sweet Chibi wedding cake toppers were the highlight of our reception! The artist captured the lace pattern on my gown and Dinuka’s navy linen suit so accurately. They now sit on our bedroom dresser as our favorite keepsake.',
-    author: 'Tharushi & Dinuka',
-    occasion: 'Weddings & Cake Topper',
-    location: 'Colombo, Sri Lanka',
-  },
-  {
-    id: 't-2',
-    quote: 'I commissioned a graduation Sweet Chibi for my daughter’s law degree convocation, complete with her university faculty hood and mortarboard. When she opened the kraft gift box, she literally burst into tears of joy. Outstanding craftsmanship!',
-    author: 'Shenali Mendis',
-    occasion: 'Graduation Keepsake',
-    location: 'Custom Commission',
-  },
-  {
-    id: 't-3',
-    quote: 'We curated a premium gift box for our 5th wooden anniversary with couple chibis and our little beagle Milo. The botanical packaging, handwritten calligraphy card, and smooth painted wood felt deeply thoughtful and heirloom-grade.',
-    author: 'Kaveesha & Liam',
-    occasion: '5th Anniversary Gift Set',
-    location: 'Overseas Delivery',
-  },
-  {
-    id: 't-4',
-    quote: 'A customized family set of 4 plus our two cats. The patience and care taken to capture my mom’s glasses and my dad’s favorite checkered shirt was unbelievable. We couldn’t be happier with our Sweet Chibis!',
-    author: 'Ruwani Fernando',
-    occasion: 'Family Portrait Set',
-    location: 'Kandy, Sri Lanka',
-  },
+export type ReviewRow = { id?: number; quote: string; author: string; occasion: string; location: string };
+export const toReview = (r: ReviewRow, i: number) => ({ ...r, id: `review-${r.id ?? i}` });
+export const TESTIMONIALS_DATA = seed.reviews.map(toReview);
+
+export const CHARACTER_OPTIONS = [
+  'Weddings & Cake Topper (2 Figures)',
+  'Graduation Keepsake Chibi',
+  'Couple (2 Figures)',
+  'Family Set (3–4 Figures)',
+  'Person & Pet Companion',
+  'Premium Gift Set with Box',
+];
+
+export const OCCASION_OPTIONS = [
+  'Weddings',
+  'Graduation',
+  'Anniversary',
+  'Birthday Celebration',
+  'Pet Memorial / Love',
+  'Special Keepsake',
 ];

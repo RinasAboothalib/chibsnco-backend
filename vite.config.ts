@@ -19,6 +19,8 @@ export default defineConfig(() => {
       port: 3000,
       host: '0.0.0.0',
       strictPort: true,
+      // the Node server (npm run server) handles the API and uploaded photos
+      proxy: { '/api': 'http://localhost:3101', '/uploads': 'http://localhost:3101' },
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

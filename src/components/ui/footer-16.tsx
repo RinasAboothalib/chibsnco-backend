@@ -8,9 +8,11 @@ const navLinks = [
   { id: 'customization', label: 'Custom Order' },
   { id: 'how-it-works', label: 'How It Works' },
   { id: 'contact', label: 'Contact' },
+  { id: 'admin', label: 'Admin' },
 ];
 
-const socials = [
+// a function because the contact details can change after the settings load
+const getSocials = () => [
   { label: 'Instagram', href: BRAND_CONTACTS.instagramUrl, Icon: Instagram },
   { label: 'WhatsApp', href: BRAND_CONTACTS.whatsappUrl, Icon: MessageCircle },
   { label: 'Email', href: BRAND_CONTACTS.emailUrl, Icon: Mail },
@@ -54,7 +56,7 @@ export default function Footer16({ onNavigate }: { onNavigate: (page: string) =>
           </nav>
 
           <div className="flex items-center gap-2">
-            {socials.map(({ label, href, Icon }) => (
+            {getSocials().map(({ label, href, Icon }) => (
               <a
                 key={label}
                 href={href}

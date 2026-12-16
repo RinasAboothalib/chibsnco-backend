@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { MessageCircle, Mail, Phone, Instagram, HeartHandshake } from 'lucide-react';
 import { BRAND_CONTACTS } from '../data/chibiData';
+import { logMessage } from '../lib/api';
 
 export const ContactSection: React.FC = () => {
   const [userMessage, setUserMessage] = useState('');
@@ -12,9 +13,11 @@ export const ContactSection: React.FC = () => {
     const fullText = `Hello Chibs & Co.! My name is ${userName || 'a Sweet Chibis admirer'}. 
 ${userMessage ? userMessage : "I would love to learn more about ordering a custom hand-painted Sweet Chibi!"}`;
     window.open(`https://wa.me/${BRAND_CONTACTS.whatsappRaw}?text=${encodeURIComponent(fullText)}`, '_blank');
+    logMessage('whatsapp', userMessage, userName);
   };
 
   const handleEmailSend = () => {
+    logMessage('email', userMessage, userName);
     const subject = encodeURIComponent(`Chibs & Co. Order Inquiry from ${userName || 'Customer'}`);
     const body = encodeURIComponent(
       `Hello Chibs & Co.,\n\n${userMessage || "I'm interested in ordering a custom hand-painted Sweet Chibi."}\n\nWarm regards,\n${userName || ''}`
@@ -153,6 +156,7 @@ ${userMessage ? userMessage : "I would love to learn more about ordering a custo
                 </label>
                 <input
                   type="text"
+                  maxLength={100}
                   value={userName}
                   onChange={(e) => setUserName(e.target.value)}
                   placeholder="e.g. Maya"
@@ -166,6 +170,7 @@ ${userMessage ? userMessage : "I would love to learn more about ordering a custo
                 </label>
                 <textarea
                   rows={4}
+                  maxLength={2000}
                   value={userMessage}
                   onChange={(e) => setUserMessage(e.target.value)}
                   placeholder="I would like to create a couple chibi for our 5th anniversary. Could you let me know how long it takes and what photos you need?"

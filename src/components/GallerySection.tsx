@@ -2,9 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { GALLERY_ITEMS, GalleryItem } from '../data/chibiData';
+import { useGalleryItems } from '../lib/remote';
 
 export const GallerySection: React.FC = () => {
+  const GALLERY_ITEMS = useGalleryItems();
   const [activeLightboxIndex, setActiveLightboxIndex] = useState<number | null>(null);
 
   const openLightbox = (index: number) => {

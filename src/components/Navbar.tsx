@@ -3,7 +3,7 @@ import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { Equal, X, ArrowUpRight } from 'lucide-react';
 import { BRAND_CONTACTS } from '../data/chibiData';
 
-export type NavPageId = 'home' | 'about' | 'customization' | 'gallery' | 'how-it-works' | 'contact';
+export type NavPageId = 'home' | 'about' | 'customization' | 'gallery' | 'how-it-works' | 'contact' | 'admin';
 
 interface NavbarProps {
   activePage: string;

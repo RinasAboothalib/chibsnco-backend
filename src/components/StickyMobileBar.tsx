@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Send } from 'lucide-react';
 import { BRAND_CONTACTS } from '../data/chibiData';
+import { logMessage } from '../lib/api';
 
 const MESSAGES = [
   'Hi! I would like to order a custom chibi.',
@@ -58,11 +59,13 @@ export const StickyMobileBar: React.FC = () => {
                 const text = String(new FormData(e.currentTarget).get('message')).trim();
                 if (!text) return;
                 window.open(`https://wa.me/${BRAND_CONTACTS.whatsappRaw}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+                logMessage('whatsapp', text);
                 setOpen(false);
               }}
             >
               <input
                 name="message"
+                maxLength={2000}
                 aria-label="Your message"
                 placeholder="Type your message…"
                 autoComplete="off"

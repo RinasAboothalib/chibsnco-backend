@@ -1,30 +1,15 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { CheckCircle2, MessageCircle, Camera, Palette, Package } from 'lucide-react';
-import { BRAND_CONTACTS } from '../data/chibiData';
+import { BRAND_CONTACTS, CHARACTER_OPTIONS, OCCASION_OPTIONS } from '../data/chibiData';
+import { api, json } from '../lib/api';
 
 export const CustomizationSection: React.FC = () => {
   const [characterType, setCharacterType] = useState('Couple (2 Figures)');
   const [occasion, setOccasion] = useState('Anniversary');
   const [notes, setNotes] = useState('');
-
-  const characterOptions = [
-    'Weddings & Cake Topper (2 Figures)',
-    'Graduation Keepsake Chibi',
-    'Couple (2 Figures)',
-    'Family Set (3–4 Figures)',
-    'Person & Pet Companion',
-    'Premium Gift Set with Box',
-  ];
-
-  const occasionOptions = [
-    'Weddings',
-    'Graduation',
-    'Anniversary',
-    'Birthday Celebration',
-    'Pet Memorial / Love',
-    'Special Keepsake',
-  ];
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
 
   const steps = [
     {
@@ -58,6 +43,8 @@ export const CustomizationSection: React.FC = () => {
     const promptMessage = `Hello Chibs & Co.! I'd love to order a custom Sweet Chibi!
 
 *Details:*
+- Name: ${name}
+- Phone: ${phone}
 - Character Type: ${characterType}
 - Occasion / Theme: ${occasion}
 ${notes ? `- Personal Notes & Details: ${notes}` : ''}
@@ -66,6 +53,9 @@ I have reference photos ready to send over WhatsApp!`;
 
     const encoded = encodeURIComponent(promptMessage);
     window.open(`https://wa.me/${BRAND_CONTACTS.whatsappRaw}?text=${encoded}`, '_blank');
+
+    // Best-effort copy for the admin dashboard; a failure must never block the WhatsApp order.
+    api('/api/orders', { ...json('POST', { name, phone, character_type: characterType, occasion, notes: notes.trim() || null }), keepalive: true }).catch(() => {});
   };
 
   return (
@@ -150,7 +140,7 @@ I have reference photos ready to send over WhatsApp!`;
                 1. Select Character Configuration
               </label>
               <div className="flex flex-wrap gap-2">
-                {characterOptions.map((opt) => (
+                {CHARACTER_OPTIONS.map((opt) => (
                   <button
                     type="button"
                     key={opt}
@@ -173,7 +163,7 @@ I have reference photos ready to send over WhatsApp!`;
                 2. What is the Occasion?
               </label>
               <div className="flex flex-wrap gap-2">
-                {occasionOptions.map((occ) => (
+                {OCCASION_OPTIONS.map((occ) => (
                   <button
                     type="button"
                     key={occ}
@@ -202,6 +192,35 @@ I have reference photos ready to send over WhatsApp!`;
                 placeholder="e.g. He wears a navy sweater and round glasses; she has curly brown hair in a floral dress. We also have a black labrador!"
                 className="w-full px-4 py-3 text-sm bg-white rounded-xl border border-[#E2D8CC] focus:border-[#7D2235] focus:outline-none text-[#101B2B] placeholder:text-[#9AA6B2] resize-none transition-colors"
               />
+            </div>
+
+            {/* Step 4: Contact details */}
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#3E4A5B] mb-2.5">
+                4. How Can We Reach You?
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input
+                  required
+                  maxLength={100}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  autoComplete="name"
+                  className="w-full px-4 py-3 text-sm bg-white rounded-xl border border-[#E2D8CC] focus:border-[#7D2235] focus:outline-none text-[#101B2B] placeholder:text-[#9AA6B2] transition-colors"
+                />
+                <input
+                  required
+                  type="tel"
+                  minLength={5}
+                  maxLength={30}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="Phone / WhatsApp number"
+                  autoComplete="tel"
+                  className="w-full px-4 py-3 text-sm bg-white rounded-xl border border-[#E2D8CC] focus:border-[#7D2235] focus:outline-none text-[#101B2B] placeholder:text-[#9AA6B2] transition-colors"
+                />
+              </div>
             </div>
 
             {/* Direct WhatsApp CTA Button */}
