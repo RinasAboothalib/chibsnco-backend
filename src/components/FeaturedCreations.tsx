@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MessageCircle } from 'lucide-react';
-import { CreationItem, BRAND_CONTACTS } from '../data/chibiData';
+import { CreationItem, PRICE_LABEL } from '../data/chibiData';
 import { useCreations } from '../lib/remote';
+import { orderOnWhatsApp } from '../lib/order';
 
 export const FeaturedCreations: React.FC = () => {
   const creations = useCreations();
@@ -21,13 +21,6 @@ export const FeaturedCreations: React.FC = () => {
   const filteredItems = selectedFilter === 'all'
     ? creations
     : creations.filter((item) => item.category === selectedFilter);
-
-  const handleInquire = (item: CreationItem) => {
-    const text = encodeURIComponent(
-      `Hello Chibs & Co.! I saw your "${item.name}" on the website and would love to ask about creating a custom version. Could you please share the details?`
-    );
-    window.open(`https://wa.me/${BRAND_CONTACTS.whatsappRaw}?text=${text}`, '_blank');
-  };
 
   return (
     <section id="creations" className="py-20 sm:py-28 bg-[#FAF7F2] border-b border-[#E8E1D7]">
@@ -113,6 +106,7 @@ export const FeaturedCreations: React.FC = () => {
                 {/* Card Body */}
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
+                    <div className="mb-3"><span className="price-tag">{PRICE_LABEL}</span></div>
                     <div className="text-xs uppercase tracking-wider text-[#7D2235] font-medium mb-1.5">
                       {item.categoryLabel}
                     </div>
@@ -130,11 +124,10 @@ export const FeaturedCreations: React.FC = () => {
                       Bespoke to order
                     </span>
                     <button
-                      onClick={() => handleInquire(item)}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#7D2235] hover:text-[#101B2B] transition-colors py-1 group/btn cursor-pointer"
+                      onClick={() => orderOnWhatsApp(item)}
+                      className="bg-[#7D2235] hover:bg-[#68192A] text-[#FAF7F2] text-xs sm:text-sm font-medium px-5 py-2 rounded-full transition-colors cursor-pointer"
                     >
-                      <span>Inquire via WhatsApp</span>
-                      <MessageCircle className="w-3.5 h-3.5 text-[#7D2235] group-hover/btn:scale-110 transition-transform" />
+                      Order Now
                     </button>
                   </div>
                 </div>

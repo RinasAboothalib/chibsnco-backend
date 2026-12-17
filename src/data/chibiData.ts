@@ -196,3 +196,6 @@ export const OCCASION_OPTIONS = [
   'Pet Memorial / Love',
   'Special Keepsake',
 ];
+
+// shortcut: one price for every doll; add a price field to creations when they differ.
+export const PRICE_LABEL = 'Rs. 499 /=';

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { CreationItem, BRAND_CONTACTS } from '../data/chibiData';
+import { CreationItem, PRICE_LABEL } from '../data/chibiData';
 import { useCreations } from '../lib/remote';
+import { orderOnWhatsApp } from '../lib/order';
 import { motion } from 'motion/react';
 import { Paintbrush, MessageCircle, ArrowRight, ShieldCheck, Heart, Ruler, Box } from 'lucide-react';
 
@@ -26,13 +27,6 @@ export const CreationsCatalog: React.FC<CreationsCatalogProps> = ({ onNavigateCu
     selectedCategory === 'all'
       ? creations
       : creations.filter((item) => item.category === selectedCategory);
-
-  const handleOrderWhatsApp = (item: CreationItem) => {
-    const text = encodeURIComponent(
-      `Hi Chibs & Co.! I'm interested in ordering the "${item.name}" (${item.categoryLabel}). ${item.suggestedPrompt}`
-    );
-    window.open(`https://wa.me/${BRAND_CONTACTS.whatsappRaw}?text=${text}`, '_blank');
-  };
 
   return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
@@ -87,6 +81,7 @@ export const CreationsCatalog: React.FC<CreationsCatalogProps> = ({ onNavigateCu
 
                 {/* Details */}
                 <div className="p-6">
+                  <div className="mb-3"><span className="price-tag">{PRICE_LABEL}</span></div>
                   <h3 className="font-serif text-xl text-[#101B2B] font-medium mb-2">
                     {item.name}
                   </h3>
@@ -100,11 +95,11 @@ export const CreationsCatalog: React.FC<CreationsCatalogProps> = ({ onNavigateCu
               <div className="p-6 pt-0 border-t border-[#F2ECE4] mt-auto">
                 <div className="flex items-center gap-3 pt-4">
                   <button
-                    onClick={() => handleOrderWhatsApp(item)}
+                    onClick={() => orderOnWhatsApp(item)}
                     className="flex-1 flex items-center justify-center gap-2 bg-[#101B2B] hover:bg-[#7D2235] text-white text-xs font-medium py-2.5 px-3 rounded-xl transition-colors cursor-pointer"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
-                    <span>Inquire via WhatsApp</span>
+                    <span>Order Now</span>
                   </button>
                   <button
                     onClick={onNavigateCustomization}

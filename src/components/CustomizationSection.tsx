@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { CheckCircle2, MessageCircle, Camera, Palette, Package } from 'lucide-react';
+import { CheckCircle2, Camera, Palette, Package , MessageCircle } from 'lucide-react';
+import { WhatsAppIcon } from './ui/WhatsAppIcon';
 import { BRAND_CONTACTS, CHARACTER_OPTIONS, OCCASION_OPTIONS } from '../data/chibiData';
 import { api, json } from '../lib/api';
 
@@ -234,9 +235,9 @@ I have reference photos ready to send over WhatsApp!`;
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 type="submit"
-                className="w-full sm:w-auto px-8 py-3.5 bg-[#25D366] hover:bg-[#20BE5C] text-white font-medium text-sm rounded-full shadow-md hover:shadow-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#15803d] hover:bg-[#166534] text-white font-medium text-sm rounded-full shadow-md hover:shadow-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
-                <MessageCircle className="w-4 h-4 fill-white" />
+                <WhatsAppIcon />
                 <span>Start a Custom Order on WhatsApp</span>
               </motion.button>
             </div>
