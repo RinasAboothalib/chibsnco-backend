@@ -3,7 +3,7 @@ import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { Equal, X, ArrowUpRight } from 'lucide-react';
 import { BRAND_CONTACTS } from '../data/chibiData';
 
-export type NavPageId = 'home' | 'about' | 'customization' | 'gallery' | 'how-it-works' | 'contact' | 'admin';
+export type NavPageId = 'home' | 'about' | 'store' | 'customization' | 'gallery' | 'how-it-works' | 'contact' | 'admin';
 
 interface NavbarProps {
   activePage: string;
@@ -35,6 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOrderC
   const navLinks: { id: NavPageId; label: string }[] = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
+    { id: 'store', label: 'Store' },
     { id: 'gallery', label: 'Gallery' },
     { id: 'how-it-works', label: 'How It Works' },
     { id: 'contact', label: 'Contact' },

@@ -4,6 +4,7 @@ import { BRAND_CONTACTS } from '../../data/chibiData';
 const navLinks = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
+  { id: 'store', label: 'Store' },
   { id: 'gallery', label: 'Gallery' },
   { id: 'customization', label: 'Custom Order' },
   { id: 'how-it-works', label: 'How It Works' },

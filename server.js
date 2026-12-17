@@ -125,7 +125,7 @@ app.post('/api/messages', (req, res) => {
   save();
   res.status(201).json({ ok: true });
 });
-const PAGES = ['home', 'about', 'customization', 'gallery', 'how-it-works', 'contact'];
+const PAGES = ['home', 'about', 'customization', 'store', 'gallery', 'how-it-works', 'contact'];
 let visitSave;
 app.post('/api/visits', (req, res) => {
   const page = req.body?.page;

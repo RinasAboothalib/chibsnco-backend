@@ -4,6 +4,7 @@ import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { CustomizationPage } from './pages/CustomizationPage';
 import { GalleryPage } from './pages/GalleryPage';
+import { StorePage } from './pages/StorePage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { ContactPage } from './pages/ContactPage';
 import Footer16 from './components/ui/footer-16';
@@ -14,7 +15,7 @@ import { api, json } from './lib/api';
 
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 
-const VALID_PAGES: NavPageId[] = ['home', 'about', 'customization', 'gallery', 'how-it-works', 'contact', 'admin'];
+const VALID_PAGES: NavPageId[] = ['home', 'about', 'store', 'customization', 'gallery', 'how-it-works', 'contact', 'admin'];
 const pageFromHash = (): NavPageId => {
   // old #creations links now live on the gallery
   const hash = window.location.hash.replace('#', '').split('/')[0].replace('creations', 'gallery') as NavPageId;
@@ -94,6 +95,9 @@ export default function App() {
           <CustomizationPage onNavigateHome={() => navigateTo('home')} />
         )}
 
+        {activePage === 'store' && (
+          <StorePage onNavigateHome={() => navigateTo('home')} onNavigateCustomization={() => navigateTo('customization')} />
+        )}
         {activePage === 'gallery' && (
           <GalleryPage
             onNavigateHome={() => navigateTo('home')}
