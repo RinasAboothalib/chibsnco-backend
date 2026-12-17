@@ -1,9 +1,19 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import { Heart } from 'lucide-react';
 import { BRAND_CONTACTS } from '../data/chibiData';
 import { logMessage } from '../lib/api';
 import heroStudio from '../assets/images/hero_studio_dolls.jpg';
+
+// Specks drifting behind the headline; positions come from the index so they never jump on re-render.
+const DOTS = Array.from({ length: 60 }, (_, i) => ({
+  left: `${(i * 37) % 100}%`,
+  top: `${(i * 53) % 100}%`,
+  width: 2 + (i % 3),
+  height: 2 + (i % 3),
+  animationDuration: `${7 + (i % 6)}s`,
+  animationDelay: `-${i % 11}s`,
+}));
 
 interface HeroProps {
   onExploreClick: () => void;
@@ -11,6 +21,18 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onExploreClick, onCustomClick }) => {
+  // The photo and specks drift opposite ways as the cursor moves, which reads as depth.
+  const still = useReducedMotion();
+  const mx = useMotionValue(0), my = useMotionValue(0); // -0.5 to 0.5 across the hero
+  const sx = useSpring(mx, { stiffness: 60, damping: 20 }), sy = useSpring(my, { stiffness: 60, damping: 20 });
+  const photoX = useTransform(sx, (v) => v * -36), photoY = useTransform(sy, (v) => v * -36);
+  const dotsX = useTransform(sx, (v) => v * 60), dotsY = useTransform(sy, (v) => v * 60);
+  const follow = (e: React.PointerEvent<HTMLElement>) => {
+    if (still || e.pointerType !== 'mouse') return;
+    const box = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - box.left) / box.width - 0.5);
+    my.set((e.clientY - box.top) / box.height - 0.5);
+  };
   const orderNow = () => {
     const text = 'Hi Chibs & Co.! I would like to order a Sweet Chibi.';
     window.open(`https://wa.me/${BRAND_CONTACTS.whatsappRaw}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
@@ -18,12 +40,13 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onCustomClick }) => 
   };
 
   return (
-    <section id="hero" className="relative min-h-[92vh] lg:min-h-screen flex items-center justify-center overflow-hidden bg-[#101B2B]">
+    <section id="hero" onPointerMove={follow} onPointerLeave={() => { mx.set(0); my.set(0); }} className="relative min-h-[92vh] lg:min-h-screen flex items-center justify-center overflow-hidden bg-[#101B2B]">
       {/* Background Image with warm editorial scrim overlay & motion scale */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <motion.img
-          initial={{ scale: 1.08 }}
-          animate={{ scale: 1.01 }}
+          style={{ x: photoX, y: photoY }}
+          initial={{ scale: 1.16 }}
+          animate={{ scale: 1.08 }}
           transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
           src={heroStudio}
           alt="A studio table filled with hand-painted wooden Sweet Chibi dolls"
@@ -47,6 +70,10 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onCustomClick }) => 
         transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
         className="absolute bottom-1/4 left-8 sm:left-20 w-64 h-64 rounded-full bg-[#7D2235]/25 blur-3xl pointer-events-none z-0"
       />
+
+      <motion.div style={{ x: dotsX, y: dotsY }} className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        {DOTS.map((dot, i) => <span key={i} className="hero-dot" style={dot} />)}
+      </motion.div>
 
       {/* Hero content container with staggered entrance */}
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 text-center text-[#FAF7F2]">
