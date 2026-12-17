@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowDown, Instagram, Heart } from 'lucide-react';
-import { BRAND_CONTACTS, IMAGES } from '../data/chibiData';
+import { BRAND_CONTACTS } from '../data/chibiData';
+import heroStudio from '../assets/images/hero_studio_dolls.jpg';
 
 interface HeroProps {
   onExploreClick: () => void;
@@ -17,8 +18,8 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onCustomClick }) => 
           initial={{ scale: 1.08 }}
           animate={{ scale: 1.01 }}
           transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
-          src={IMAGES.hero}
-          alt="Hand-painted wooden Sweet Chibis on artisan studio desk"
+          src={heroStudio}
+          alt="A studio table filled with hand-painted wooden Sweet Chibi dolls"
           className="w-full h-full object-cover object-center filter brightness-95"
           referrerPolicy="no-referrer"
           fetchPriority="high"
