@@ -41,6 +41,29 @@ export const Tile: React.FC<{ item: CreationItem; light?: boolean }> = ({ item, 
 
 const outlineButton = 'border border-[#101B2B] text-[#101B2B] hover:bg-[#101B2B] hover:text-white text-sm px-6 py-2.5 rounded-md transition-colors cursor-pointer';
 
+export const ChristmasBand: React.FC<{ items: CreationItem[]; page?: boolean }> = ({ items, page }) => {
+  const Heading = page ? 'h1' : 'h2';
+  return (
+    <section className={`relative overflow-hidden bg-[#7D2235] px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20 ${page ? 'pt-40 min-h-screen' : 'pt-14 sm:pt-20'}`}>
+      {STARS.map(([left, top, size, delay]) => (
+        <span key={left} aria-hidden="true" style={{ left, top, animationDelay: delay }} className={`absolute text-[#F2D675] motion-safe:animate-pulse pointer-events-none ${size}`}>✦</span>
+      ))}
+      <div className="relative max-w-7xl mx-auto">
+        <div className="text-center text-white mb-10">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#F2D675] mb-3">Limited, only a few made</p>
+          <Heading className="text-3xl sm:text-5xl tracking-tight mb-3">The Christmas Collection</Heading>
+          <p className="text-sm sm:text-base font-light text-white/90 max-w-xl mx-auto">
+            Little Santas, elves and ornaments, painted by hand to finish your gift list.
+          </p>
+        </div>
+        <ul className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-8 max-w-5xl mx-auto">
+          {items.map((item) => <Tile key={item.id} item={item} light />)}
+        </ul>
+      </div>
+    </section>
+  );
+};
+
 export const FeaturedCreations: React.FC = () => {
   const creations = useCreations();
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
@@ -66,25 +89,7 @@ export const FeaturedCreations: React.FC = () => {
 
   return (
     <div id="creations" className="bg-white border-b border-[#E8E1D7]">
-      {christmas.length > 0 && (
-        <section id="christmas" className="relative overflow-hidden bg-[#7D2235] px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-10">
-          {STARS.map(([left, top, size, delay]) => (
-            <span key={left} aria-hidden="true" style={{ left, top, animationDelay: delay }} className={`absolute text-[#F2D675] motion-safe:animate-pulse pointer-events-none ${size}`}>✦</span>
-          ))}
-          <div className="relative max-w-7xl mx-auto">
-            <div className="text-center text-white mb-10">
-              <p className="text-xs uppercase tracking-[0.3em] text-[#F2D675] mb-3">Limited, only a few made</p>
-              <h2 className="text-3xl sm:text-5xl tracking-tight mb-3">The Christmas Collection</h2>
-              <p className="text-sm sm:text-base font-light text-white/90 max-w-xl mx-auto">
-                Little Santas, elves and ornaments, painted by hand to finish your gift list.
-              </p>
-            </div>
-            <ul className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-8 max-w-5xl mx-auto">
-              {christmas.map((item) => <Tile key={item.id} item={item} light />)}
-            </ul>
-          </div>
-        </section>
-      )}
+      {christmas.length > 0 && <ChristmasBand items={christmas} />}
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
         <h2 className="text-2xl sm:text-3xl tracking-tight text-center text-[#101B2B] mb-8">New arrivals</h2>

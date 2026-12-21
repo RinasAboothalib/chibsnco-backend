@@ -5,7 +5,7 @@ import { BRAND_CONTACTS } from '../data/chibiData';
 import { SleighRun } from './SleighRun';
 import { BarDecor } from './BarDecor';
 
-export type NavPageId = 'home' | 'about' | 'store' | 'customization' | 'gallery' | 'how-it-works' | 'contact' | 'product' | 'admin';
+export type NavPageId = 'home' | 'about' | 'store' | 'customization' | 'gallery' | 'how-it-works' | 'contact' | 'product' | 'christmas' | 'admin';
 
 interface NavbarProps {
   activePage: string;
@@ -60,10 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOrderC
     >
       {/* shortcut: seasonal text is hard-coded, remove this bar after Christmas */}
       <button
-        onClick={() => {
-          handleNavClick('home');
-          setTimeout(() => document.getElementById('christmas')?.scrollIntoView({ behavior: 'smooth' }), 150);
-        }}
+        onClick={() => handleNavClick('christmas')}
         className="relative overflow-hidden block w-full bg-[#F2D675] text-[#101B2B] text-xs sm:text-sm font-medium px-10 sm:px-4 py-4 cursor-pointer"
       >
         <BarDecor />

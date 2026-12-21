@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
-import { Heart } from 'lucide-react';
 import { BRAND_CONTACTS } from '../data/chibiData';
 import { logMessage } from '../lib/api';
 import heroStudio from '../assets/images/hero_studio_dolls.jpg';
@@ -78,16 +77,6 @@ export const Hero: React.FC<HeroProps> = ({ onExploreClick, onCustomClick }) => 
       {/* Hero content container with staggered entrance */}
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 text-center text-[#FAF7F2]">
 
-        {/* Small eyebrow */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm tracking-widest uppercase font-medium text-[#FAF7F2]/90"
-        >
-          <Heart className="w-3.5 h-3.5 text-[#E8A598]" />
-          <span>Hand-Painted &bull; Personalized &bull; Made With Love</span>
-        </motion.div>
 
         {/* Main heading */}
         <motion.h1

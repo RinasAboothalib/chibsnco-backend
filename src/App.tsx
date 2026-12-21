@@ -6,6 +6,7 @@ import { CustomizationPage } from './pages/CustomizationPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { StorePage } from './pages/StorePage';
 import { ProductPage } from './pages/ProductPage';
+import { ChristmasPage } from './pages/ChristmasPage';
 import { HowItWorksPage } from './pages/HowItWorksPage';
 import { ContactPage } from './pages/ContactPage';
 import Footer16 from './components/ui/footer-16';
@@ -17,7 +18,7 @@ import { api, json } from './lib/api';
 
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 
-const VALID_PAGES: NavPageId[] = ['home', 'about', 'store', 'customization', 'gallery', 'how-it-works', 'contact', 'product', 'admin'];
+const VALID_PAGES: NavPageId[] = ['home', 'about', 'store', 'customization', 'gallery', 'how-it-works', 'contact', 'product', 'christmas', 'admin'];
 const pageFromHash = (): NavPageId => {
   // old #creations links now live on the gallery
   const hash = window.location.hash.replace('#', '').split('/')[0].replace('creations', 'gallery') as NavPageId;
@@ -98,6 +99,8 @@ export default function App() {
         )}
 
         {activePage === 'product' && <ProductPage />}
+
+        {activePage === 'christmas' && <ChristmasPage />}
 
         {activePage === 'store' && (
           <StorePage onNavigateHome={() => navigateTo('home')} onNavigateCustomization={() => navigateTo('customization')} />
