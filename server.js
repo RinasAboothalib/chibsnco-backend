@@ -45,6 +45,17 @@ if (!db.reviews_seeded) {
   db.reviews_seeded = true;
   save();
 }
+if (!db.instagram_seeded) {
+  // added after launch: give existing databases the Instagram products once
+  db.creations.push(...fill(seed.creations.filter((r) => /^(christmas|insta|blackRed|sacred)/.test(r.image_url) && !db.creations.some((c) => c.name === r.name))));
+  db.instagram_seeded = true;
+  save();
+}
+if (!db.instagram_gallery_seeded) {
+  db.gallery.push(...fill(seed.gallery.filter((r) => r.image_url.startsWith('/instagram/') && !db.gallery.some((g) => g.image_url === r.image_url))));
+  db.instagram_gallery_seeded = true;
+  save();
+}
 db.visits ??= {}; // { 'YYYY-MM-DD': { page: views } }, totals only: nothing about the visitor is stored
 const BUILTIN_IMAGES = new Set([...seed.creations, ...seed.gallery].map((r) => r.image_url));
 
@@ -125,7 +136,7 @@ app.post('/api/messages', (req, res) => {
   save();
   res.status(201).json({ ok: true });
 });
-const PAGES = ['home', 'about', 'customization', 'store', 'gallery', 'how-it-works', 'contact'];
+const PAGES = ['home', 'about', 'customization', 'store', 'gallery', 'how-it-works', 'contact', 'product'];
 let visitSave;
 app.post('/api/visits', (req, res) => {
   const page = req.body?.page;
@@ -140,7 +151,7 @@ app.post('/api/visits', (req, res) => {
   res.sendStatus(204);
 });
 app.get('/api/settings', (_req, res) => res.json(db.settings));
-app.get('/api/creations', (_req, res) => res.json(db.creations.filter((c) => c.published)));
+app.get('/api/creations', (_req, res) => res.json(db.creations.filter((c) => c.published).reverse())); // newest first
 app.get('/api/gallery', (_req, res) => res.json(db.gallery.filter((g) => g.published)));
 app.get('/api/reviews', (_req, res) => res.json(db.reviews.filter((r) => r.published)));
 
@@ -246,7 +257,7 @@ crud(
 crud(
   'creations',
   {
-    name: ['req', 120], category: ['enum', ['weddings', 'graduation', 'couples', 'families', 'pets', 'gifts']], description: ['req', 600],
+    name: ['req', 120], category: ['enum', ['weddings', 'graduation', 'couples', 'families', 'pets', 'gifts', 'christmas']], description: ['req', 600],
     image_url: ['image'], badge: ['str', 40], prompt: ['str', 500], published: ['bool'],
   },
   { category: 'couples', badge: '', prompt: '', published: true },
@@ -279,6 +290,8 @@ app.put('/api/admin/settings', (req, res) => {
 
 app.use('/api', (_req, res) => res.sendStatus(404));
 app.use('/uploads', express.static(UPLOADS, { maxAge: '30d', immutable: true }));
+// built asset names are hashed, so browsers can keep them
+app.use('/assets', express.static(path.join(root, 'dist', 'assets'), { maxAge: '1y', immutable: true }));
 app.use(express.static(path.join(root, 'dist')));
 app.use((_req, res) => res.sendFile(path.join(root, 'dist', 'index.html')));
 app.use((err, _req, res, _next) => {

@@ -33,51 +33,8 @@ export const BrandIntro: React.FC = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#F4EDE4]/60 rounded-full blur-3xl pointer-events-none -z-0" />
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Small eyebrow */}
-        <motion.span
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.6 }}
-          className="text-xs uppercase tracking-[0.25em] font-semibold text-[#7D2235] block mb-3"
-        >
-          The World of Chibs &amp; Co.
-        </motion.span>
-
-        {/* Main heading */}
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#101B2B] font-normal tracking-tight mb-6 text-balance"
-        >
-          Where Little Wooden Figures Tell Big Stories.
-        </motion.h2>
-
-        {/* Core narrative */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="text-lg sm:text-xl text-[#3E4A5B] font-light leading-relaxed mb-6 max-w-3xl mx-auto"
-        >
-          At Chibs &amp; Co., ordinary wooden pieces become little characters with personality, color and meaning.
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="text-sm sm:text-base text-[#5C6A79] leading-relaxed max-w-2xl mx-auto mb-14 font-light"
-        >
-          Each Sweet Chibi is lovingly designed and painted entirely by hand. Whether honoring a cherished couple, celebrating a family milestone, remembering a faithful pet, or gifting a smile to sit beside your computer monitor, our creations preserve what matters most in a charming, tangible form.
-        </motion.p>
-
         {/* Craftsmanship Pillars with Staggered Scroll Reveal */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6 border-t border-[#E8E1D7]/70 text-left">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
           {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (

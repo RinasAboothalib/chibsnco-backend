@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { Equal, X, ArrowUpRight } from 'lucide-react';
 import { BRAND_CONTACTS } from '../data/chibiData';
+import { SleighRun } from './SleighRun';
+import { BarDecor } from './BarDecor';
 
-export type NavPageId = 'home' | 'about' | 'store' | 'customization' | 'gallery' | 'how-it-works' | 'contact' | 'admin';
+export type NavPageId = 'home' | 'about' | 'store' | 'customization' | 'gallery' | 'how-it-works' | 'contact' | 'product' | 'admin';
 
 interface NavbarProps {
   activePage: string;
@@ -46,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOrderC
     onNavigate(pageId);
   };
 
-  const isLightNav = isScrolled; // clear over every page's coloured header, cream once scrolled
+  const isLightNav = isScrolled || activePage === 'product'; // the product page is white at the top // clear over every page's coloured header, cream once scrolled
 
   return (
     <header
@@ -54,11 +56,25 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOrderC
         hidden && !mobileMenuOpen ? '-translate-y-full' : ''
       } ${
         isLightNav
-          ? 'bg-[#FAF7F2]/95 backdrop-blur-md shadow-xs border-b border-[#E8E1D7] py-3.5'
-          : 'bg-gradient-to-b from-black/25 to-transparent text-white py-5'
+          ? 'bg-[#FAF7F2]/95 backdrop-blur-md shadow-xs border-b border-[#E8E1D7]'
+          : 'bg-gradient-to-b from-black/25 to-transparent text-white'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* shortcut: seasonal text is hard-coded, remove this bar after Christmas */}
+      <button
+        onClick={() => {
+          handleNavClick('home');
+          setTimeout(() => document.getElementById('christmas')?.scrollIntoView({ behavior: 'smooth' }), 150);
+        }}
+        className="relative overflow-hidden block w-full bg-[#F2D675] text-[#101B2B] text-xs sm:text-sm font-medium px-10 sm:px-4 py-4 cursor-pointer"
+      >
+        <BarDecor />
+        <SleighRun />
+        <span className="relative [text-shadow:0_0_6px_#F2D675,0_0_3px_#F2D675]">✦ The limited Christmas collection is here. <span className="underline underline-offset-2">Shop now</span></span>
+      </button>
+
+      {/* the order page has no menu: its breadcrumb and footer lead back */}
+      {activePage !== 'customization' && <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${isLightNav ? 'py-3' : 'py-4'}`}>
         <div className="flex items-center justify-between">
           {/* Zone 1: Brand Logo & Title */}
           <button
@@ -143,7 +159,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOrderC
             </button>
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* Mobile Drawer Menu */}
       {/* reducedMotion="user" drops the movement for people who ask for less of it */}

@@ -50,7 +50,7 @@ export const GalleryTab: React.FC<{ onError: OnError }> = ({ onError }) => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {photos.map((p) => (
           <div key={p.id} className={`${card} flex gap-3`}>
-            <img src={imageSrc(p.image_url)} alt="" className="w-24 h-24 object-cover rounded-lg shrink-0" />
+            <img loading="lazy" src={imageSrc(p.image_url)} alt="" className="w-24 h-24 object-cover rounded-lg shrink-0" />
             <div className="min-w-0 flex-1 space-y-2">
               <input aria-label="Title" defaultValue={p.title} maxLength={120} onBlur={(e) => e.target.value.trim() && e.target.value !== p.title && patch(p.id, { title: e.target.value.trim() })} className={input} />
               <input aria-label="Short description" defaultValue={p.subtitle} maxLength={200} onBlur={(e) => e.target.value !== p.subtitle && patch(p.id, { subtitle: e.target.value })} className={input} />

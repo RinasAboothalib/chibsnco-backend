@@ -6,6 +6,7 @@ import { useGalleryItems } from '../lib/remote';
 
 export const GallerySection: React.FC = () => {
   const GALLERY_ITEMS = useGalleryItems();
+  const [shown, setShown] = useState(24); // hundreds of photos: load a page at a time
   const [activeLightboxIndex, setActiveLightboxIndex] = useState<number | null>(null);
 
   const openLightbox = (index: number) => {
@@ -70,7 +71,7 @@ export const GallerySection: React.FC = () => {
 
         {/* Gallery Grid with Matching Equal Sizes */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {GALLERY_ITEMS.map((item, idx) => (
+          {GALLERY_ITEMS.slice(0, shown).map((item, idx) => (
             <motion.div
               key={item.id}
               initial={{ opacity: 0, y: 24, scale: 0.96 }}
@@ -107,6 +108,16 @@ export const GallerySection: React.FC = () => {
             </motion.div>
           ))}
         </div>
+        {shown < GALLERY_ITEMS.length && (
+          <div className="text-center mt-12">
+            <button
+              onClick={() => setShown(shown + 24)}
+              className="border border-[#101B2B] text-[#101B2B] hover:bg-[#101B2B] hover:text-white text-sm px-6 py-2.5 rounded-md transition-colors cursor-pointer"
+            >
+              Load more ({GALLERY_ITEMS.length - shown} left)
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Lightbox: portalled to <body> so the sticky header and section animations can't cover or clip it */}

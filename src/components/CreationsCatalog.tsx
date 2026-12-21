@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { CreationItem, PRICE_LABEL } from '../data/chibiData';
+import { CreationItem } from '../data/chibiData';
 import { useCreations } from '../lib/remote';
-import { orderOnWhatsApp } from '../lib/order';
+import { addToCart, showProduct } from '../lib/cart';
 import { motion } from 'motion/react';
-import { Paintbrush, MessageCircle, ArrowRight, ShieldCheck, Heart, Ruler, Box } from 'lucide-react';
+import { Paintbrush, ShoppingBag, ArrowRight, ShieldCheck, Heart, Ruler, Box } from 'lucide-react';
 
 interface CreationsCatalogProps {
   onNavigateCustomization: () => void;
@@ -21,6 +21,7 @@ export const CreationsCatalog: React.FC<CreationsCatalogProps> = ({ onNavigateCu
     { id: 'families', label: 'Family Sets' },
     { id: 'pets', label: 'Pet Companions' },
     { id: 'gifts', label: 'Gift Sets' },
+    { id: 'christmas', label: 'Christmas' },
   ];
 
   const filteredCreations =
@@ -62,11 +63,11 @@ export const CreationsCatalog: React.FC<CreationsCatalogProps> = ({ onNavigateCu
             >
               <div>
                 {/* Image Container with aspect ratio */}
-                <div className="relative aspect-[4/3] bg-[#EAE2D7] overflow-hidden">
+                <div onClick={() => showProduct(item)} className="cursor-pointer relative aspect-[4/3] bg-[#EAE2D7] overflow-hidden">
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className={`w-full h-full ${item.fit ? 'object-contain' : 'object-cover'} group-hover:scale-105 transition-transform duration-500`}
                     loading="lazy"
                   />
                   {item.badge && (
@@ -81,9 +82,8 @@ export const CreationsCatalog: React.FC<CreationsCatalogProps> = ({ onNavigateCu
 
                 {/* Details */}
                 <div className="p-6">
-                  <div className="mb-3"><span className="price-tag">{PRICE_LABEL}</span></div>
                   <h3 className="font-serif text-xl text-[#101B2B] font-medium mb-2">
-                    {item.name}
+                    <button onClick={() => showProduct(item)} className="text-left cursor-pointer hover:text-[#7D2235]">{item.name}</button>
                   </h3>
                   <p className="text-xs sm:text-sm text-[#5C6A79] font-light leading-relaxed mb-4">
                     {item.description}
@@ -95,11 +95,11 @@ export const CreationsCatalog: React.FC<CreationsCatalogProps> = ({ onNavigateCu
               <div className="p-6 pt-0 border-t border-[#F2ECE4] mt-auto">
                 <div className="flex items-center gap-3 pt-4">
                   <button
-                    onClick={() => orderOnWhatsApp(item)}
+                    onClick={() => addToCart(item)}
                     className="flex-1 flex items-center justify-center gap-2 bg-[#101B2B] hover:bg-[#7D2235] text-white text-xs font-medium py-2.5 px-3 rounded-xl transition-colors cursor-pointer"
                   >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>Order Now</span>
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                    <span>Add to cart</span>
                   </button>
                   <button
                     onClick={onNavigateCustomization}

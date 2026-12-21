@@ -1,17 +1,31 @@
 import blackRedCouple from '../assets/instagram/couple-black-red-florals.jpg';
 import sacredPair from '../assets/instagram/sacred-heart-and-our-lady.jpg';
 import sacredPairHome from '../assets/instagram/sacred-pair-home-display.jpg';
+import christmasTree from '../assets/instagram/christmas-little-tree.jpg';
+import christmasOrnaments from '../assets/instagram/christmas-ornaments.jpg';
+import christmasSantas from '../assets/instagram/christmas-santa-squad.jpg';
+import christmasElves from '../assets/instagram/christmas-elves.jpg';
+import christmasClaus from '../assets/instagram/christmas-claus.jpg';
+import instaNativity from '../assets/instagram/nativity-set.jpg';
+import instaFloralCouple from '../assets/instagram/floral-couple.jpg';
+import instaFamilyBox from '../assets/instagram/family-gift-box.jpg';
+import instaBrideGroom from '../assets/instagram/bride-and-groom.jpg';
+import instaCouplePet from '../assets/instagram/couple-with-pet.jpg';
+import instaWeddingBox from '../assets/instagram/wedding-gift-box.jpg';
+import instaCats from '../assets/instagram/cat-companions.jpg';
+import instaCakeDoll from '../assets/instagram/cake-keepsake.jpg';
 import seed from './seed.json';
 
 export interface CreationItem {
   id: string;
   name: string;
-  category: 'couples' | 'weddings' | 'graduation' | 'families' | 'pets' | 'gifts';
+  category: 'couples' | 'weddings' | 'graduation' | 'families' | 'pets' | 'gifts' | 'christmas';
   categoryLabel: string;
   description: string;
   image: string;
   badge?: string;
   suggestedPrompt: string;
+  fit?: 'contain';
 }
 
 export interface GalleryItem {
@@ -81,7 +95,7 @@ export const IMAGES = {
 };
 
 // Uploaded photos are URLs; built-in ones are stored by key so the bundler can keep hashing them.
-const BUILTIN_IMAGES: Record<string, string> = { ...IMAGES, blackRedCouple, sacredPair, sacredPairHome };
+const BUILTIN_IMAGES: Record<string, string> = { ...IMAGES, blackRedCouple, sacredPair, sacredPairHome, christmasTree, christmasOrnaments, christmasSantas, christmasElves, christmasClaus, instaNativity, instaFloralCouple, instaFamilyBox, instaBrideGroom, instaCouplePet, instaWeddingBox, instaCats, instaCakeDoll };
 export const imageSrc = (image: string) => BUILTIN_IMAGES[image] ?? image;
 
 export const CATEGORY_LABELS: Record<CreationItem['category'], string> = {
@@ -91,6 +105,7 @@ export const CATEGORY_LABELS: Record<CreationItem['category'], string> = {
   families: 'Families',
   pets: 'Pets',
   gifts: 'Gift Sets',
+  christmas: 'Christmas',
 };
 
 // Shapes stored by the server. seed.json fills a new database and is the fallback when the server is unreachable.
@@ -110,6 +125,8 @@ export const toCreation = (r: CreationRow, i: number): CreationItem => ({
   image: imageSrc(r.image_url),
   badge: r.badge || undefined,
   suggestedPrompt: r.prompt,
+  // Instagram photos are tall: show them whole instead of cropping to the card
+  fit: /^(christmas|insta|blackRed|sacred)/.test(r.image_url) ? 'contain' : undefined,
 });
 export const toGalleryItem = (r: PhotoRow, i: number): GalleryItem => ({
   id: `gal-${r.id ?? i}`,
@@ -120,7 +137,7 @@ export const toGalleryItem = (r: PhotoRow, i: number): GalleryItem => ({
   fit: r.fit === 'contain' ? 'contain' : undefined,
 });
 
-export const CREATIONS_DATA = seed.creations.map(toCreation);
+export const CREATIONS_DATA = seed.creations.map(toCreation).reverse(); // newest first, like the server
 export const GALLERY_ITEMS = seed.gallery.map(toGalleryItem);
 
 export const GIFT_MOMENTS: GiftMoment[] = [

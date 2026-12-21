@@ -222,17 +222,6 @@ main img.object-contain[loading='lazy'] {
   --color-border: rgba(255, 255, 255, 0.12);
 }
 
-/* minimal price label: soft chip */
-.price-tag {
-  display: inline-block;
-  padding: 0.25rem 0.6rem;
-  border-radius: 6px;
-  background: #7D2235;
-  color: #fff;
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
 /* home hero: warm specks drifting upwards */
 .hero-dot {
   position: absolute;
@@ -248,3 +237,14 @@ main img.object-contain[loading='lazy'] {
   30%, 70% { opacity: 0.7; }
   100% { opacity: 0; transform: translate(20px, -90px); }
 }
+
+/* Christmas bar: the sleigh crosses left to right while its frames gallop */
+.sleigh-run { position: absolute; top: 50%; left: 0; width: 100%; pointer-events: none; display: none; }
+.sleigh-frames { display: block; width: 48px; height: 50px; background-size: 1000% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .sleigh-run { display: block; animation: sleigh-cross 12s linear infinite; }
+  .sleigh-frames { animation: sleigh-gallop 1.25s steps(10) infinite; }
+}
+/* the wrapper is as wide as the bar, so -50px to 100% is one full pass */
+@keyframes sleigh-cross { from { transform: translate(-50px, -50%); } to { transform: translate(100%, -50%); } }
+@keyframes sleigh-gallop { to { background-position-x: -480px; } }

@@ -8,7 +8,7 @@ import { btn, card, muted } from './ui';
 type Visits = Record<string, Record<string, number>>; // { '2026-12-15': { home: 3 } }
 
 const PAGES: Record<string, string> = {
-  home: 'Home', about: 'About', customization: 'Custom Order', store: 'Store', gallery: 'Gallery', 'how-it-works': 'How It Works', contact: 'Contact',
+  home: 'Home', about: 'About', customization: 'Custom Order', store: 'Store', gallery: 'Gallery', 'how-it-works': 'How It Works', contact: 'Contact', product: 'Product pages',
 };
 const rupees = (n: number) => `Rs. ${n.toLocaleString('en-US')}`;
 const daysAgo = (n: number) => { const d = new Date(); d.setDate(d.getDate() - n); return d; };

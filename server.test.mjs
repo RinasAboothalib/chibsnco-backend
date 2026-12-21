@@ -82,10 +82,10 @@ test('admin can run the shop', async () => {
 
 test('built-in creations are seeded, can be hidden, and uploads are cleaned up', async () => {
   const before = (await call('GET', '/api/creations')).body;
-  assert.equal(before.length, 6);
+  assert.equal(before.length, 21);
   assert.equal((await call('GET', '/api/reviews')).body.length, 4);
   await call('PATCH', `/api/admin/creations/${before[0].id}`, { published: false });
-  assert.equal((await call('GET', '/api/creations')).body.length, 5);
+  assert.equal((await call('GET', '/api/creations')).body.length, 20);
 
   const { image_url } = (await call('POST', '/api/admin/uploads', Buffer.from([0xff, 0xd8, 0, 0]), 'image/jpeg')).body;
   const file = path.join(dir, image_url);

@@ -1,15 +1,54 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { CreationItem, PRICE_LABEL } from '../data/chibiData';
+import { ArrowRight } from 'lucide-react';
+import { CreationItem } from '../data/chibiData';
 import { useCreations } from '../lib/remote';
-import { orderOnWhatsApp } from '../lib/order';
+import { addToCart, showProduct } from '../lib/cart';
+
+const FIRST_PAGE = 8;
+
+// position, size and delay of the twinkling stars on the Christmas band
+const STARS = [
+  ['6%', '8%', 'text-xl', '0s'], ['14%', '82%', 'text-sm', '0.6s'], ['38%', '3%', 'text-sm', '1.1s'],
+  ['52%', '95%', 'text-2xl', '0.3s'], ['78%', '6%', 'text-lg', '0.9s'], ['90%', '74%', 'text-sm', '1.4s'],
+  ['4%', '56%', 'text-base', '1.7s'], ['94%', '34%', 'text-xl', '0.4s'],
+];
+
+export const Tile: React.FC<{ item: CreationItem; light?: boolean }> = ({ item, light }) => (
+  <li className="group relative flex flex-col text-center">
+    <div className="aspect-square min-h-0 shrink-0 overflow-hidden rounded-lg bg-[#F4EFEA] mb-3 shadow-sm">
+      <img
+        src={item.image}
+        alt={item.name}
+        className={`w-full h-full ${item.fit ? 'object-contain' : 'object-cover'} group-hover:scale-105 transition-transform duration-500`}
+        loading="lazy"
+      />
+    </div>
+    <h3 className={`text-sm sm:text-base mb-3 ${light ? 'text-white' : 'text-[#101B2B]'}`}>
+      <button onClick={() => showProduct(item)} className="cursor-pointer after:absolute after:inset-0">{item.name}</button>
+    </h3>
+    <button
+      onClick={() => addToCart(item)}
+      className={`relative z-10 mt-auto self-center text-xs sm:text-sm px-5 py-2 rounded-md border transition-colors cursor-pointer ${
+        light
+          ? 'bg-white border-white text-[#7D2235] hover:bg-[#F2D675] hover:border-[#F2D675] hover:text-[#101B2B]'
+          : 'border-[#101B2B] text-[#101B2B] hover:bg-[#101B2B] hover:text-white'
+      }`}
+    >
+      Add to cart
+    </button>
+  </li>
+);
+
+const outlineButton = 'border border-[#101B2B] text-[#101B2B] hover:bg-[#101B2B] hover:text-white text-sm px-6 py-2.5 rounded-md transition-colors cursor-pointer';
 
 export const FeaturedCreations: React.FC = () => {
   const creations = useCreations();
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
+  const [showAll, setShowAll] = useState(false);
 
   const filterTabs = [
-    { id: 'all', label: 'All Collections' },
+    { id: 'all', label: 'All' },
+    { id: 'christmas', label: 'Christmas' },
     { id: 'weddings', label: 'Weddings' },
     { id: 'graduation', label: 'Graduation' },
     { id: 'couples', label: 'Couples' },
@@ -18,137 +57,71 @@ export const FeaturedCreations: React.FC = () => {
     { id: 'gifts', label: 'Gift Sets' },
   ];
 
-  const filteredItems = selectedFilter === 'all'
+  const christmas = creations.filter((item) => item.category === 'christmas');
+  const newest = creations.filter((item) => item.category !== 'christmas').slice(0, 4);
+  const filtered = selectedFilter === 'all'
     ? creations
     : creations.filter((item) => item.category === selectedFilter);
+  const visible = selectedFilter === 'all' && !showAll ? filtered.slice(0, FIRST_PAGE) : filtered;
 
   return (
-    <section id="creations" className="py-20 sm:py-28 bg-[#FAF7F2] border-b border-[#E8E1D7]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header with Motion */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.7 }}
-          className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6"
-        >
-          <div>
-            <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#7D2235] block mb-2">
-              Bespoke Handcrafted Dolls
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-[#101B2B] font-normal tracking-tight">
-              Meet the Sweet Chibis
-            </h2>
+    <div id="creations" className="bg-white border-b border-[#E8E1D7]">
+      {christmas.length > 0 && (
+        <section id="christmas" className="relative overflow-hidden bg-[#7D2235] px-4 sm:px-6 lg:px-8 py-14 sm:py-20 scroll-mt-10">
+          {STARS.map(([left, top, size, delay]) => (
+            <span key={left} aria-hidden="true" style={{ left, top, animationDelay: delay }} className={`absolute text-[#F2D675] motion-safe:animate-pulse pointer-events-none ${size}`}>✦</span>
+          ))}
+          <div className="relative max-w-7xl mx-auto">
+            <div className="text-center text-white mb-10">
+              <p className="text-xs uppercase tracking-[0.3em] text-[#F2D675] mb-3">Limited, only a few made</p>
+              <h2 className="text-3xl sm:text-5xl tracking-tight mb-3">The Christmas Collection</h2>
+              <p className="text-sm sm:text-base font-light text-white/90 max-w-xl mx-auto">
+                Little Santas, elves and ornaments, painted by hand to finish your gift list.
+              </p>
+            </div>
+            <ul className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-8 max-w-5xl mx-auto">
+              {christmas.map((item) => <Tile key={item.id} item={item} light />)}
+            </ul>
           </div>
-          <p className="text-sm sm:text-base text-[#5C6A79] max-w-md font-light leading-relaxed">
-            Every wooden doll is custom-painted to reflect the unique looks, clothes, and memories of the special people and pets in your life.
-          </p>
-        </motion.div>
+        </section>
+      )}
 
-        {/* Filter Controls (Clean Segmented Tabs) */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex items-center gap-1.5 overflow-x-auto pb-4 mb-10 no-scrollbar"
-        >
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
+        <h2 className="text-2xl sm:text-3xl tracking-tight text-center text-[#101B2B] mb-8">New arrivals</h2>
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-8">
+          {newest.map((item) => <Tile key={item.id} item={item} />)}
+        </ul>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <h2 className="text-2xl sm:text-3xl tracking-tight text-center text-[#101B2B] mb-6">Shop all gifts</h2>
+        <div className="flex gap-6 overflow-x-auto no-scrollbar mb-10 lg:justify-center">
           {filterTabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setSelectedFilter(tab.id)}
-              className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-full transition-all duration-200 whitespace-nowrap cursor-pointer relative ${
+              aria-pressed={selectedFilter === tab.id}
+              className={`pb-2 text-sm whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
                 selectedFilter === tab.id
-                  ? 'bg-[#101B2B] text-[#FAF7F2] shadow-sm'
-                  : 'bg-[#F2ECE4] text-[#5C6A79] hover:text-[#101B2B] hover:bg-[#EAE2D7]'
+                  ? 'border-[#7D2235] text-[#101B2B] font-medium'
+                  : 'border-transparent text-[#5C6A79] hover:text-[#101B2B]'
               }`}
             >
               {tab.label}
             </button>
           ))}
-        </motion.div>
-
-        {/* Creations Grid with AnimatePresence */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredItems.map((item, idx) => (
-              <motion.div
-                layout
-                key={item.id}
-                initial={{ opacity: 0, scale: 0.94, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
-                whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                className="group bg-[#FAF7F2] border border-[#E8E1D7] rounded-2xl overflow-hidden flex flex-col hover:border-[#C8B8A6] hover:shadow-md transition-shadow duration-300"
-              >
-                {/* Product Image Container */}
-                <div className="relative aspect-[4/3] bg-[#EAE4DC] overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
-                  />
-                  {/* Clean unboxed tag in corner */}
-                  <div className="absolute top-3.5 left-3.5">
-                    <span className="text-[11px] font-medium tracking-wider uppercase px-2.5 py-1 rounded-md bg-[#FAF7F2]/90 backdrop-blur-md text-[#101B2B] shadow-xs">
-                      {item.badge || 'Handmade'}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Card Body */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="mb-3"><span className="price-tag">{PRICE_LABEL}</span></div>
-                    <div className="text-xs uppercase tracking-wider text-[#7D2235] font-medium mb-1.5">
-                      {item.categoryLabel}
-                    </div>
-                    <h3 className="font-serif text-2xl text-[#101B2B] font-medium mb-2.5 group-hover:text-[#7D2235] transition-colors">
-                      {item.name}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#5C6A79] leading-relaxed mb-6 font-light">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  {/* Card Action */}
-                  <div className="pt-4 border-t border-[#EFEAE2] flex items-center justify-between">
-                    <span className="text-xs text-[#7A8796] italic">
-                      Bespoke to order
-                    </span>
-                    <button
-                      onClick={() => orderOnWhatsApp(item)}
-                      className="bg-[#7D2235] hover:bg-[#68192A] text-[#FAF7F2] text-xs sm:text-sm font-medium px-5 py-2 rounded-full transition-colors cursor-pointer"
-                    >
-                      Order Now
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-
-        {/* Bottom helper text */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mt-12 text-center"
-        >
-          <p className="text-xs sm:text-sm text-[#7A8796]">
-            Have a unique theme in mind? Every Chibi is custom tailored to your reference photos.
-          </p>
-        </motion.div>
-      </div>
-    </section>
+        </div>
+        <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-8">
+          {visible.map((item) => <Tile key={item.id} item={item} />)}
+        </ul>
+        {visible.length < filtered.length && (
+          <div className="text-center mt-12">
+            <button onClick={() => setShowAll(true)} className={`${outlineButton} inline-flex items-center gap-2`}>
+              View all {filtered.length} products <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+      </section>
+    </div>
   );
 };

@@ -20,11 +20,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         onCustomClick={() => onNavigate('customization')}
       />
 
+      {/* Products */}
+      <FeaturedCreations />
+
       {/* Brand Intro / Philosophy */}
       <BrandIntro />
-
-      {/* Featured Creations Showcase */}
-      <FeaturedCreations />
 
       {/* Quick Navigation Cards to Other Sections */}
       <section className="py-16 sm:py-20 bg-[#F4EFEA] border-y border-[#E8E1D7]">
