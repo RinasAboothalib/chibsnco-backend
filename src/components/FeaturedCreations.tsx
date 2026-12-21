@@ -4,7 +4,7 @@ import { CreationItem } from '../data/chibiData';
 import { useCreations } from '../lib/remote';
 import { addToCart, showProduct } from '../lib/cart';
 
-const FIRST_PAGE = 8;
+const HELD_BACK = 10; // how many of the oldest wait behind the button
 
 // position, size and delay of the twinkling stars on the Christmas band
 const STARS = [
@@ -62,7 +62,7 @@ export const FeaturedCreations: React.FC = () => {
   const filtered = selectedFilter === 'all'
     ? creations
     : creations.filter((item) => item.category === selectedFilter);
-  const visible = selectedFilter === 'all' && !showAll ? filtered.slice(0, FIRST_PAGE) : filtered;
+  const visible = selectedFilter === 'all' && !showAll ? filtered.slice(0, -HELD_BACK) : filtered;
 
   return (
     <div id="creations" className="bg-white border-b border-[#E8E1D7]">
@@ -117,7 +117,7 @@ export const FeaturedCreations: React.FC = () => {
         {visible.length < filtered.length && (
           <div className="text-center mt-12">
             <button onClick={() => setShowAll(true)} className={`${outlineButton} inline-flex items-center gap-2`}>
-              View all {filtered.length} products <ArrowRight className="w-4 h-4" />
+              View {filtered.length - visible.length} more products <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         )}
