@@ -248,3 +248,10 @@ main img.object-contain[loading='lazy'] {
 /* the wrapper is as wide as the bar, so -50px to 100% is one full pass */
 @keyframes sleigh-cross { from { transform: translate(-50px, -50%); } to { transform: translate(100%, -50%); } }
 @keyframes sleigh-gallop { to { background-position-x: -480px; } }
+
+/* shortcut: seasonal snow, remove with the Christmas bar. The blue edge keeps it visible on light pages. */
+.snowflake { position: absolute; top: -12px; border-radius: 9999px; background: #fff; box-shadow: 0 0 3px 1px rgb(120 150 190 / 0.45); display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .snowflake { display: block; animation: snow-fall linear infinite; }
+}
+@keyframes snow-fall { to { transform: translate(30px, calc(100vh + 24px)); } }

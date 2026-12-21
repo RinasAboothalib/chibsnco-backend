@@ -13,6 +13,7 @@ import Footer16 from './components/ui/footer-16';
 import { StickyMobileBar } from './components/StickyMobileBar';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Shop } from './components/Shop';
+import { Snow } from './components/Snow';
 import { IMAGES, ContactSettings, applyContacts } from './data/chibiData';
 import { api, json } from './lib/api';
 
@@ -132,6 +133,7 @@ export default function App() {
 
       {/* Product details and cart */}
       <Shop />
+      <Snow />
       </div>
     </div>
   );
