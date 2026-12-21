@@ -52,9 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOrderC
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 focus-within:translate-y-0 ${
-        hidden && !mobileMenuOpen ? '-translate-y-full' : ''
-      } ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isLightNav
           ? 'bg-[#FAF7F2]/95 backdrop-blur-md shadow-xs border-b border-[#E8E1D7]'
           : 'bg-gradient-to-b from-black/25 to-transparent text-white'
@@ -74,7 +72,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOrderC
       </button>
 
       {/* the order page has no menu: its breadcrumb and footer lead back */}
-      {activePage !== 'customization' && <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${isLightNav ? 'py-3' : 'py-4'}`}>
+      {/* only the menu row folds away on scroll; the gold bar stays */}
+      {activePage !== 'customization' && <div className={`grid transition-all duration-300 focus-within:grid-rows-[1fr] ${hidden && !mobileMenuOpen ? 'grid-rows-[0fr]' : 'grid-rows-[1fr]'}`}><div className="overflow-hidden min-h-0"><div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${isLightNav ? 'py-3' : 'py-4'}`}>
         <div className="flex items-center justify-between">
           {/* Zone 1: Brand Logo & Title */}
           <button
@@ -159,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOrderC
             </button>
           </div>
         </div>
-      </div>}
+      </div></div></div>}
 
       {/* Mobile Drawer Menu */}
       {/* reducedMotion="user" drops the movement for people who ask for less of it */}
