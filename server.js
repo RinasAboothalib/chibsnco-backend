@@ -185,6 +185,7 @@ const pick = (body, spec) => {
     else if (kind === 'nullint') Number.isInteger(v) && v >= 0 && v <= max ? (out[k] = v) : (out.__bad = true);
     else if (kind === 'nulldate') /^\d{4}-\d\d-\d\d$/.test(v) && !Number.isNaN(Date.parse(v)) ? (out[k] = v) : (out.__bad = true);
     else if (kind === 'image') isImage(v) ? (out[k] = v) : (out.__bad = true);
+    else if (kind === 'images') Array.isArray(v) && v.length <= max && new Set(v).size === v.length && v.every(isImage) ? (out[k] = v) : (out.__bad = true);
     else {
       const s = str(v, max, kind === 'req' ? 1 : 0);
       s === null ? (out.__bad = true) : (out[k] = s);
@@ -196,7 +197,7 @@ const isImage = (v) =>
   BUILTIN_IMAGES.has(v) || (/^\/uploads\/[\w-]+\.jpg$/.test(v) && fs.existsSync(path.join(UPLOADS, path.basename(v))));
 // Delete an uploaded photo once nothing shows it any more; built-in images are not files here.
 const dropImage = (url) => {
-  if (!url?.startsWith('/uploads/') || [...db.gallery, ...db.creations].some((x) => x.image_url === url)) return;
+  if (!url?.startsWith('/uploads/') || [...db.gallery, ...db.creations].some((x) => x.image_url === url || x.images?.includes(url))) return;
   fs.rmSync(path.join(UPLOADS, path.basename(url)), { force: true });
 };
 
@@ -209,17 +210,17 @@ const crud = (name, spec, defaults) => {
     if (!item) return res.status(404).json({ error: 'Not found' });
     const change = pick(req.body ?? {}, spec);
     if (change.__bad) return res.status(400).json({ error: 'Invalid value' });
-    const oldImage = item.image_url;
+    const oldImages = [item.image_url, ...(item.images ?? [])];
     Object.assign(item, change);
     save();
-    dropImage(oldImage);
+    oldImages.forEach(dropImage);
     res.json(item);
   });
   app.delete(`/api/admin/${name}/:id`, (req, res) => {
     const item = find(req);
     db[name] = db[name].filter((x) => x !== item);
     save();
-    dropImage(item?.image_url);
+    [item?.image_url, ...(item?.images ?? [])].forEach(dropImage);
     res.sendStatus(204);
   });
   if (!defaults) return;
@@ -258,9 +259,9 @@ crud(
   'creations',
   {
     name: ['req', 120], category: ['enum', ['weddings', 'graduation', 'couples', 'families', 'pets', 'gifts', 'christmas']], description: ['req', 600],
-    image_url: ['image'], badge: ['str', 40], prompt: ['str', 500], published: ['bool'],
+    image_url: ['image'], images: ['images', 8], badge: ['str', 40], prompt: ['str', 500], published: ['bool'],
   },
-  { category: 'couples', badge: '', prompt: '', published: true },
+  { category: 'couples', images: [], badge: '', prompt: '', published: true },
 );
 
 // photos: the browser sends the (already shrunk) JPEG as the raw body, then saves the returned URL on an item

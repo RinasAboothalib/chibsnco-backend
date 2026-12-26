@@ -23,6 +23,7 @@ export interface CreationItem {
   categoryLabel: string;
   description: string;
   image: string;
+  images?: string[]; // extra photos shown after the main one
   badge?: string;
   suggestedPrompt: string;
   fit?: 'contain';
@@ -110,7 +111,7 @@ export const CATEGORY_LABELS: Record<CreationItem['category'], string> = {
 
 // Shapes stored by the server. seed.json fills a new database and is the fallback when the server is unreachable.
 export type CreationRow = {
-  id?: number; name: string; category: string; description: string; image_url: string; badge: string; prompt: string;
+  id?: number; name: string; category: string; description: string; image_url: string; images?: string[]; badge: string; prompt: string;
 };
 export type PhotoRow = {
   id?: number; title: string; subtitle: string; category: string; image_url: string; fit: string | null;
@@ -123,6 +124,7 @@ export const toCreation = (r: CreationRow, i: number): CreationItem => ({
   categoryLabel: CATEGORY_LABELS[r.category as CreationItem['category']] ?? r.category,
   description: r.description,
   image: imageSrc(r.image_url),
+  images: r.images?.map(imageSrc),
   badge: r.badge || undefined,
   suggestedPrompt: r.prompt,
   // Instagram photos are tall: show them whole instead of cropping to the card

@@ -10,9 +10,24 @@ const slugFromHash = () => window.location.hash.split('/')[1] ?? '';
 const Details: React.FC<{ item: CreationItem }> = ({ item }) => {
   const [qty, setQty] = useState(1);
   const [note, setNote] = useState('');
+  const photos = [item.image, ...(item.images ?? [])];
+  const [shown, setShown] = useState(0);
   return (
     <div className="grid md:grid-cols-2 gap-8 lg:gap-16 items-start">
-      <img src={item.image} alt={item.name} className="w-full max-h-[75vh] object-contain rounded-lg md:sticky md:top-32" />
+      <div className="md:sticky md:top-32">
+        <img src={photos[shown]} alt={item.name} className="w-full max-h-[70vh] object-contain rounded-lg" />
+        {photos.length > 1 && (
+          <ul className="flex gap-2 mt-3 overflow-x-auto">
+            {photos.map((src, i) => (
+              <li key={src} className="shrink-0">
+                <button onClick={() => setShown(i)} aria-label={`Show photo ${i + 1}`} aria-current={i === shown} className={`block w-16 h-16 rounded-md overflow-hidden border-2 cursor-pointer ${i === shown ? 'border-[#7D2235]' : 'border-transparent'}`}>
+                  <img src={src} alt="" className="w-full h-full object-cover" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
 
       <div className="w-full max-w-md md:justify-self-center">
         <p className="text-sm text-[#5C6A79] mb-2">by <span className="underline underline-offset-2">Chibs &amp; Co.</span></p>

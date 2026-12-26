@@ -4,23 +4,28 @@ import { OnError, errorText, useAdminList } from './useAdminList';
 import { uploadPhoto } from './uploadPhoto';
 import { btn, btnPrimary, card, input, label } from './ui';
 
+const MAX_EXTRA = 8;
 type Creation = CreationRow & { id: number; published: boolean };
 
 const CreationForm: React.FC<{
   item?: Creation; onSave: (c: Partial<Creation>) => Promise<boolean>; onClose: () => void; onError: OnError;
 }> = ({ item, onSave, onClose, onError }) => {
   const [busy, setBusy] = useState(false);
+  const [more, setMore] = useState<string[]>(item?.images ?? []); // extra photos kept so far
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const text = (k: string) => String(f.get(k)).trim();
     const file = f.get('photo') as File;
+    const added = (f.getAll('more') as File[]).filter((x) => x.size > 0);
+    if (more.length + added.length > MAX_EXTRA) return onError(`A product can have up to ${MAX_EXTRA} extra photos`);
     setBusy(true);
     try {
       const ok = await onSave({
         name: text('name'), category: text('category'), description: text('description'), badge: text('badge'), prompt: text('prompt'),
         ...(file.size > 0 && { image_url: await uploadPhoto(file) }),
+        images: [...more, ...(await Promise.all(added.map(uploadPhoto)))],
       });
       if (ok) return onClose();
     } catch (err) {
@@ -41,6 +46,19 @@ const CreationForm: React.FC<{
       <label className={`${label} sm:col-span-2`}><span>Description</span><textarea name="description" required rows={3} maxLength={600} defaultValue={item?.description} className={input} /></label>
       <label className={label}><span>Badge (optional)</span><input name="badge" maxLength={40} defaultValue={item?.badge} placeholder="Gift Ready" className={input} /></label>
       <label className={label}><span>{item ? 'Replace photo (optional)' : 'Photo'}</span><input name="photo" type="file" accept="image/*" required={!item} className={input} /></label>
+      <div className={`${label} sm:col-span-2`}>
+        <label className={label}><span>More photos (optional, up to {MAX_EXTRA}, shown on the product page)</span><input name="more" type="file" accept="image/*" multiple className={input} /></label>
+        {more.length > 0 && (
+          <ul className="flex flex-wrap gap-2 mt-2">
+            {more.map((url) => (
+              <li key={url} className="relative">
+                <img src={imageSrc(url)} alt="" className="w-16 h-16 object-cover rounded-md" />
+                <button type="button" aria-label="Remove this photo" onClick={() => setMore(more.filter((x) => x !== url))} className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#7D2235] text-white text-xs leading-none cursor-pointer">×</button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
       <label className={`${label} sm:col-span-2`}><span>WhatsApp message (optional, added to what the customer sends)</span><textarea name="prompt" rows={2} maxLength={500} defaultValue={item?.prompt} className={input} /></label>
       <div className="sm:col-span-2 flex gap-2">
         <button disabled={busy} className={btnPrimary}>{busy ? 'Saving…' : 'Save'}</button>

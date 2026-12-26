@@ -97,6 +97,14 @@ test('built-in creations are seeded, can be hidden, and uploads are cleaned up',
   await call('PATCH', `/api/admin/gallery/${b.body.id}`, { image_url: 'hero' });
   assert.ok(!fs.existsSync(file), 'removed with its last use');
   assert.equal((await call('POST', '/api/admin/gallery', { title: 'x', image_url: 'https://evil.test/a.jpg' })).status, 400);
+  // extra photos: must be real images, no repeats; an upload is kept while any product still uses it
+  const extra = (await call('POST', '/api/admin/uploads', Buffer.from([0xff, 0xd8, 0, 1]), 'image/jpeg')).body.image_url;
+  const c = await call('POST', '/api/admin/creations', { name: 'C', description: 'd', image_url: 'hero', images: [extra] });
+  assert.deepEqual((await call('GET', '/api/creations')).body.find((x) => x.name === 'C').images, [extra]);
+  assert.equal((await call('PATCH', `/api/admin/creations/${c.body.id}`, { images: ['https://evil.test/a.jpg'] })).status, 400);
+  assert.equal((await call('PATCH', `/api/admin/creations/${c.body.id}`, { images: [extra, extra] })).status, 400);
+  await call('PATCH', `/api/admin/creations/${c.body.id}`, { images: [] });
+  assert.equal(fs.existsSync(path.join(dir, extra)), false);
 });
 
 test('settings reject values that would break links', async () => {
